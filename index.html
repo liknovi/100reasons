@@ -693,7 +693,13 @@
         celebrate(r.left+r.width/2, r.top+r.height/2, 50);
       });
       $('restartBtn').addEventListener('click', () => { current=0; visited=new Set(); maxViewed=0; $('hugMessage').classList.remove('show'); showStory(true); });
-      $('brandHome').addEventListener('click', (e) => { e.preventDefault(); showHero(); });
+const brandHome = $('brandHome');
+if (brandHome) {
+  brandHome.addEventListener('click', (e) => {
+    e.preventDefault();
+    showHero();
+  });
+}
 
       // User-provided song. Playback starts only after an explicit click.
       const song = $('vitochkaSong');
