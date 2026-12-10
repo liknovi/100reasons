@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6efe8" />
+  <meta name="description" content="Маленький интернет-музей из 100 причин, почему Виточке нельзя грустить. Сделано с любовью." />
+  <title>100 причин, почему Виточке нельзя грустить ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6efe8;
+      --paper-deep: #eee2d9;
+      --cream: #fbf8f3;
+      --ink: #38252d;
+      --muted: #8d7477;
+      --rose: #d7a3a0;
+      --rose-light: #ead0ca;
+      --wine: #733b4d;
+      --wine-deep: #482634;
+      --line: rgba(91, 53, 65, .16);
+      --serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+      --sans: 'DM Sans', 'Avenir Next', Avenir, sans-serif;
+      --shadow: 0 28px 90px rgba(80, 46, 56, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--paper); }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); overflow-x: hidden; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+    .grain { position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+    .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .petal { position: absolute; width: 11px; height: 18px; border-radius: 100% 0 100% 0; background: linear-gradient(145deg, rgba(226,177,170,.62), rgba(191,126,133,.18)); filter: blur(.1px); animation: drift linear infinite; opacity: .44; }
+    @keyframes drift { from { transform: translate3d(0, -12vh, 0) rotate(0deg); } to { transform: translate3d(70px, 112vh, 0) rotate(420deg); } }
+    .site-shell { position: relative; z-index: 1; min-height: 100vh; }
+    .topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 8; display: flex; justify-content: space-between; align-items: center; padding: 27px clamp(22px, 5vw, 76px); }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--wine); text-decoration: none; letter-spacing: .13em; text-transform: uppercase; font-size: 10px; font-weight: 700; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid rgba(115,59,77,.42); border-radius: 50%; font: italic 17px var(--serif); letter-spacing: 0; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .sound-toggle, .tiny-icon { border: 1px solid var(--line); background: rgba(251,248,243,.58); color: var(--wine); border-radius: 999px; min-height: 38px; padding: 0 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; justify-content: center; transition: .3s ease; backdrop-filter: blur(12px); }
+    .sound-toggle:hover, .tiny-icon:hover { background: var(--cream); transform: translateY(-2px); border-color: rgba(115,59,77,.38); }
+    .sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 4px rgba(215,163,160,.17); }
+    .sound-toggle[aria-pressed="true"] .sound-dot { background: #84977d; box-shadow: 0 0 0 4px rgba(132,151,125,.18); }
+    .sound-label { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .hero { min-height: 100svh; min-height: 100vh; padding: 130px clamp(22px, 8.3vw, 130px) 68px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr); align-items: center; gap: clamp(20px, 4vw, 80px); position: relative; isolation: isolate; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; width: min(60vw, 760px); aspect-ratio: 1; border-radius: 50%; right: -9%; top: 3%; background: radial-gradient(circle at 42% 42%, rgba(245,221,210,.9), rgba(235,203,195,.38) 42%, rgba(235,203,195,0) 69%); z-index: -2; }
+    .hero::after { content: ''; position: absolute; width: 52vw; height: 52vw; min-width: 480px; min-height: 480px; right: 5%; top: 15%; border: 1px solid rgba(115,59,77,.12); border-radius: 50%; z-index: -1; }
+    .hero-copy { max-width: 750px; position: relative; z-index: 2; padding-top: 20px; }
+    .eyebrow { display: flex; align-items: center; gap: 13px; font-size: 10px; letter-spacing: .25em; font-weight: 700; color: var(--wine); text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--rose); }
+    .hero h1 { font: 400 clamp(58px, 8.2vw, 126px)/.98 var(--serif); letter-spacing: -.055em; margin: 31px 0 25px; max-width: 900px; }
+    .hero h1 .name { color: var(--wine); font-style: italic; display: block; position: relative; width: max-content; max-width: 100%; }
+    .hero h1 .name::after { content: ''; position: absolute; left: 4%; right: 2%; height: 10px; bottom: -6px; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 500 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 10 C110 1 270 1 495 8' fill='none' stroke='%23c98e91' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat; opacity: .75; }
+    .hero h1 .rest { display: block; font-size: .73em; letter-spacing: -.045em; margin-top: 14px; }
+    .hero-sub { color: #806b70; font: 400 clamp(15px, 1.24vw, 18px)/1.8 var(--sans); max-width: 510px; margin: 31px 0 32px; }
+    .hero-cta { appearance: none; border: 0; background: var(--wine); color: #fffaf5; border-radius: 100px; padding: 18px 26px 18px 29px; min-width: 218px; display: inline-flex; gap: 22px; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 12px 28px rgba(115,59,77,.19); letter-spacing: .02em; font-size: 13px; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .35s; }
+    .hero-cta:hover { transform: translateY(-4px); box-shadow: 0 19px 35px rgba(115,59,77,.25); background: #85485a; }
+    .hero-cta .arrow { font-size: 19px; transition: transform .3s; }
+    .hero-cta:hover .arrow { transform: translateX(4px); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 48px; color: #9a8588; font: italic 13px var(--serif); letter-spacing: .02em; }
+    .hero-note::before { content: '♡'; color: var(--rose); font-size: 17px; }
+    .hero-art { position: relative; min-height: min(64vw, 640px); display: grid; place-items: center; }
+    .art-orbit { width: min(39vw, 510px); aspect-ratio: 1; position: relative; border: 1px solid rgba(115,59,77,.18); border-radius: 50%; animation: slowRotate 44s linear infinite; }
+    @keyframes slowRotate { to { transform: rotate(360deg); } }
+    .art-orbit::before, .art-orbit::after { content: ''; position: absolute; border: 1px solid rgba(115,59,77,.13); border-radius: 50%; inset: 9%; }
+    .art-orbit::after { inset: 21%; border-color: rgba(115,59,77,.10); }
+    .orbit-point { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 7px rgba(215,163,160,.13); }
+    .orbit-point.one { top: 13%; left: 25%; } .orbit-point.two { bottom: 17%; right: 14%; width: 8px; height: 8px; }
+    .art-halo { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,249,243,.94), rgba(232,194,187,.58) 55%, rgba(215,163,160,.02) 72%); filter: blur(2px); }
+    .flower-illustration { position: absolute; width: 68%; max-width: 420px; filter: drop-shadow(0 26px 25px rgba(111,62,70,.12)); transform: rotate(-8deg); }
+    .art-caption { position: absolute; bottom: 10%; right: 0; color: #9e777c; font: italic 13px var(--serif); transform: rotate(-7deg); }
+    .art-seal { position: absolute; top: 14%; right: 2%; width: 67px; height: 67px; border: 1px solid rgba(115,59,77,.25); border-radius: 50%; display: grid; place-items: center; color: var(--wine); font: italic 28px var(--serif); background: rgba(251,248,243,.36); backdrop-filter: blur(8px); cursor: pointer; transition: .4s; }
+    .art-seal:hover { transform: rotate(12deg) scale(1.08); background: rgba(255,250,247,.8); }
+    .hero-index { position: absolute; right: clamp(20px, 4vw, 65px); bottom: 38px; display: flex; align-items: center; gap: 12px; color: #ad9797; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .hero-index::before { content: ''; width: 1px; height: 43px; background: var(--rose); }
+    .scroll-cue { position: absolute; bottom: 35px; left: clamp(22px, 8.3vw, 130px); display: flex; align-items: center; gap: 12px; color: #a38e91; font-size: 9px; text-transform: uppercase; letter-spacing: .2em; }
+    .scroll-cue span { width: 34px; height: 1px; background: var(--rose); }
+
+    /* story */
+    .story { display: none; min-height: 100svh; padding: 118px clamp(20px, 7vw, 106px) 52px; position: relative; overflow: hidden; }
+    .story.active { display: flex; flex-direction: column; animation: sectionIn .75s both; }
+    @keyframes sectionIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .story-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1320px; width: 100%; margin: 0 auto 46px; }
+    .story-kicker { color: var(--muted); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+    .story-kicker::before { content: ''; height: 1px; width: 27px; background: var(--rose); }
+    .progress-info { display: flex; gap: 16px; align-items: baseline; color: #9a8185; font-size: 11px; letter-spacing: .12em; }
+    .progress-info strong { color: var(--wine); font: 400 20px var(--serif); letter-spacing: 0; }
+    .progress-track { max-width: 1320px; width: 100%; height: 2px; margin: 0 auto; background: rgba(115,59,77,.12); position: relative; }
+    .progress-fill { height: 100%; width: 1%; background: linear-gradient(90deg, #c58f91, #733b4d); transition: width .8s cubic-bezier(.2,.8,.2,1); position: relative; }
+    .progress-fill::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--wine); position: absolute; right: -2px; top: -2px; box-shadow: 0 0 0 5px rgba(115,59,77,.1); }
+    .story-body { flex: 1; display: grid; grid-template-columns: minmax(140px, .55fr) minmax(0, 1.25fr) minmax(220px, .8fr); gap: clamp(20px, 4vw, 76px); align-items: center; max-width: 1320px; width: 100%; margin: 0 auto; min-height: 470px; }
+    .chapter-number { align-self: stretch; display: flex; flex-direction: column; justify-content: center; position: relative; }
+    .chapter-number .hash { font-size: 10px; letter-spacing: .2em; color: #aa8d8e; text-transform: uppercase; margin-bottom: 5px; }
+    .chapter-number .num { font: 400 clamp(82px, 12vw, 176px)/.8 var(--serif); letter-spacing: -.09em; color: rgba(115,59,77,.13); margin-left: -10px; transition: color .5s; }
+    .chapter-number .vertical-label { writing-mode: vertical-rl; transform: rotate(180deg); position: absolute; left: 2px; bottom: 3%; color: #b49b9c; font-size: 9px; letter-spacing: .25em; text-transform: uppercase; }
+    .reason-copy { position: relative; z-index: 2; padding: 36px 0; }
+    .reason-category { display: inline-flex; gap: 9px; align-items: center; color: var(--wine); border: 1px solid rgba(115,59,77,.19); border-radius: 99px; padding: 8px 13px; text-transform: uppercase; font-size: 9px; letter-spacing: .17em; background: rgba(255,250,246,.4); }
+    .reason-category::before { content: ''; width: 5px; height: 5px; background: var(--rose); border-radius: 50%; }
+    .reason-text { font: 400 clamp(29px, 4.1vw, 61px)/1.17 var(--serif); letter-spacing: -.035em; margin: 29px 0 20px; max-width: 780px; color: var(--ink); text-wrap: pretty; }
+    .reason-text em { color: var(--wine); font-weight: 400; }
+    .reason-aside { color: #9c8588; font: italic 15px/1.65 var(--serif); max-width: 420px; margin: 0; }
+    .art-card { min-height: 340px; aspect-ratio: .86; max-width: 360px; width: 100%; justify-self: center; position: relative; display: grid; place-items: center; }
+    .art-card::before { content: ''; position: absolute; inset: 7% 3%; border-radius: 48% 48% 46% 46%; background: linear-gradient(150deg, rgba(255,250,246,.95), rgba(231,207,197,.5)); transform: rotate(7deg); box-shadow: var(--shadow); }
+    .art-card::after { content: ''; position: absolute; inset: 12% 9%; border: 1px solid rgba(115,59,77,.17); border-radius: 48% 48% 46% 46%; transform: rotate(-5deg); }
+    .art-stamp { position: absolute; z-index: 3; right: 2%; top: 6%; width: 68px; height: 68px; border: 1px solid rgba(115,59,77,.24); border-radius: 50%; display: grid; place-items: center; color: var(--wine); background: rgba(251,248,243,.57); backdrop-filter: blur(5px); font: italic 25px var(--serif); transform: rotate(11deg); }
+    .motif { position: relative; z-index: 2; width: 76%; aspect-ratio: 1; display: grid; place-items: center; }
+    .motif svg { width: 100%; height: 100%; overflow: visible; }
+    .art-card.flower-open .motif svg { transform: scale(1.08) rotate(9deg); }
+    .motif svg { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+    .story-footer { max-width: 1320px; width: 100%; margin: auto auto 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 34px; }
+    .footer-left { display: flex; gap: 9px; align-items: center; }
+    .ghost-btn, .nav-btn, .love-btn { border: 1px solid rgba(115,59,77,.22); background: rgba(255,250,246,.44); color: var(--wine); border-radius: 99px; cursor: pointer; transition: .28s ease; }
+    .ghost-btn { padding: 13px 17px; font-size: 11px; letter-spacing: .04em; }
+    .ghost-btn:hover, .nav-btn:hover, .love-btn:hover { background: #fffaf6; border-color: rgba(115,59,77,.5); transform: translateY(-2px); }
+    .love-btn { width: 45px; height: 45px; display: grid; place-items: center; font-size: 19px; }
+    .love-btn.loved { background: var(--wine); color: white; animation: heartPop .45s; }
+    @keyframes heartPop { 50% { transform: scale(1.25); } }
+    .nav-group { display: flex; gap: 9px; align-items: center; }
+    .nav-btn { padding: 14px 21px; font-size: 11px; letter-spacing: .02em; }
+    .nav-btn.primary { background: var(--wine); color: #fffaf5; border-color: var(--wine); min-width: 172px; }
+    .nav-btn.primary:hover { background: #85485a; }
+    .nav-btn:disabled { opacity: .32; cursor: not-allowed; transform: none; }
+    .random-link { border: 0; background: none; cursor: pointer; color: #9c7c83; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 12px; transition: color .25s; }
+    .random-link:hover { color: var(--wine); }
+    .side-note { position: absolute; right: 23px; bottom: 48%; writing-mode: vertical-rl; color: #b49da0; letter-spacing: .22em; text-transform: uppercase; font-size: 8px; }
+
+    /* end */
+    .finale { display: none; min-height: 100svh; position: relative; overflow: hidden; background: var(--wine-deep); color: #fff5ef; padding: 70px clamp(22px, 8vw, 120px); flex-direction: column; align-items: center; justify-content: center; text-align: center; isolation: isolate; }
+    .finale.active { display: flex; animation: finaleIn 1.1s both; }
+    @keyframes finaleIn { from { opacity: 0; } to { opacity: 1; } }
+    .finale::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(ellipse at 50% 36%, rgba(179,113,123,.34), transparent 58%), radial-gradient(ellipse at 10% 100%, rgba(125,62,80,.36), transparent 45%); }
+    .finale::after { content: ''; position: absolute; inset: 28px; border: 1px solid rgba(255,239,231,.18); z-index: -1; pointer-events: none; }
+    .finale .final-eyebrow { color: #d9b8b2; letter-spacing: .25em; text-transform: uppercase; font-size: 9px; margin-bottom: 30px; }
+    .finale h2 { font: 400 clamp(29px, 4vw, 56px)/1.27 var(--serif); max-width: 940px; margin: 0 auto 27px; }
+    .finale-letter { max-width: 790px; font: 400 clamp(16px, 1.45vw, 20px)/1.95 var(--serif); color: rgba(255,245,239,.86); white-space: pre-line; }
+    .finale-letter strong { color: #fff; font-weight: 500; }
+    .final-ps { color: #d6b3b0; font: italic 14px/1.7 var(--serif); max-width: 650px; margin: 32px auto 28px; }
+    .hug-btn { border: 1px solid rgba(255,244,238,.46); border-radius: 99px; padding: 17px 26px; background: rgba(255,248,242,.1); color: #fff8f2; cursor: pointer; font-size: 12px; letter-spacing: .04em; transition: .35s; }
+    .hug-btn:hover { background: rgba(255,248,242,.2); transform: translateY(-3px); }
+    .hug-message { min-height: 30px; margin-top: 21px; color: #f4c9c4; font: italic 17px var(--serif); opacity: 0; transform: translateY(8px); transition: .6s; }
+    .hug-message.show { opacity: 1; transform: translateY(0); }
+    .restart-btn { border: 0; background: transparent; color: rgba(255,245,239,.5); padding: 16px; margin-top: 23px; cursor: pointer; text-transform: uppercase; letter-spacing: .17em; font-size: 9px; }
+    .restart-btn:hover { color: white; }
+    .final-ornament { position: absolute; width: 300px; opacity: .13; pointer-events: none; }
+    .final-ornament.left { left: -85px; top: 10%; transform: rotate(-25deg); }
+    .final-ornament.right { right: -80px; bottom: 5%; transform: rotate(165deg); }
+
+    /* modal, toast, celebration */
+    .toast { position: fixed; z-index: 50; left: 50%; bottom: 28px; transform: translate(-50%, 25px); opacity: 0; pointer-events: none; max-width: min(90vw, 460px); text-align: center; padding: 15px 21px; color: var(--wine-deep); background: rgba(255,250,246,.94); border: 1px solid rgba(115,59,77,.18); border-radius: 99px; box-shadow: 0 12px 40px rgba(59,34,42,.16); backdrop-filter: blur(15px); font: italic 14px var(--serif); transition: .45s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .secret-overlay { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(56,37,45,.38); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 22px; }
+    .secret-overlay.show { display: flex; animation: sectionIn .35s both; }
+    .secret-card { width: min(100%, 470px); padding: 46px 38px 38px; background: var(--cream); text-align: center; border-radius: 3px; border: 1px solid rgba(115,59,77,.2); box-shadow: 0 35px 100px rgba(35,21,28,.26); position: relative; }
+    .secret-card::before { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(115,59,77,.13); pointer-events: none; }
+    .secret-card .secret-symbol { color: var(--rose); font: 40px var(--serif); }
+    .secret-card h3 { font: italic 31px var(--serif); color: var(--wine); margin: 16px 0 11px; }
+    .secret-card p { color: #806b70; font: 15px/1.8 var(--serif); margin: 0 0 24px; }
+    .secret-close { position: relative; z-index: 2; border: 1px solid var(--line); background: transparent; color: var(--wine); border-radius: 99px; padding: 10px 18px; cursor: pointer; font-size: 11px; }
+    .burst { position: fixed; z-index: 70; left: var(--x); top: var(--y); pointer-events: none; color: var(--burst-color, #b97784); font: 24px var(--serif); animation: burstFly 1.2s ease-out forwards; text-shadow: 0 2px 6px rgba(80,30,50,.12); }
+    @keyframes burstFly { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.4) rotate(0deg); } 16% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)); } }
+    .milestone { position: fixed; z-index: 45; top: 84px; left: 50%; transform: translate(-50%,-20px); opacity: 0; pointer-events: none; border: 1px solid rgba(115,59,77,.18); background: rgba(255,250,246,.95); color: var(--wine); padding: 13px 21px; border-radius: 99px; font: italic 14px var(--serif); box-shadow: 0 10px 35px rgba(80,46,56,.12); transition: .5s; white-space: nowrap; }
+    .milestone.show { opacity: 1; transform: translate(-50%,0); }
+    .secret-star { position: fixed; z-index: 9; right: 22px; top: 50%; width: 24px; height: 24px; display: grid; place-items: center; color: rgba(115,59,77,.38); cursor: pointer; font-size: 15px; transition: .3s; }
+    .secret-star:hover { color: var(--wine); transform: rotate(40deg) scale(1.3); }
+    .flower-secret { position: absolute; z-index: 5; left: 50%; bottom: 15%; transform: translateX(-50%); border: 0; background: transparent; color: rgba(115,59,77,.42); cursor: pointer; font-size: 19px; transition: .4s; }
+    .flower-secret:hover { color: var(--wine); transform: translateX(-50%) rotate(18deg) scale(1.2); }
+    .footer-credit { position: fixed; z-index: 4; left: 20px; bottom: 16px; color: rgba(115,59,77,.28); font: italic 10px var(--serif); pointer-events: none; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr .75fr; padding-left: 6vw; padding-right: 6vw; }
+      .art-orbit { width: min(42vw, 440px); }
+      .story-body { grid-template-columns: 120px minmax(0,1fr) 220px; gap: 22px; }
+      .chapter-number .num { font-size: 118px; }
+      .art-card { min-height: 285px; }
+    }
+    @media (max-width: 720px) {
+      .topbar { padding: 18px 18px; }
+      .brand { font-size: 8px; gap: 8px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .sound-toggle { padding: 0 11px; min-height: 35px; }
+      .sound-label { font-size: 8px; }
+      .hero { min-height: 100svh; display: flex; flex-direction: column; align-items: stretch; justify-content: center; padding: 105px 25px 74px; gap: 5px; }
+      .hero-copy { padding-top: 8px; }
+      .hero h1 { font-size: clamp(59px, 16vw, 93px); margin: 25px 0 20px; }
+      .hero h1 .rest { font-size: .69em; margin-top: 12px; }
+      .hero-sub { font-size: 14px; line-height: 1.7; max-width: 400px; margin: 22px 0 25px; }
+      .hero-cta { padding: 16px 21px 16px 23px; min-width: 205px; }
+      .hero-note { margin-top: 25px; font-size: 12px; }
+      .hero-art { min-height: 245px; margin-top: 0; }
+      .art-orbit { width: 240px; }
+      .flower-illustration { width: 66%; }
+      .art-seal { top: 2%; right: 9%; width: 48px; height: 48px; font-size: 21px; }
+      .art-caption { bottom: 2%; right: 12%; font-size: 11px; }
+      .hero::before { width: 100vw; right: -23%; top: 35%; }
+      .hero::after { width: 100vw; height: 100vw; min-width: 0; min-height: 0; top: 43%; right: -18%; }
+      .scroll-cue, .hero-index { display: none; }
+      .story { padding: 89px 22px 25px; min-height: 100svh; }
+      .story-head { margin-bottom: 27px; align-items: center; }
+      .story-kicker { font-size: 8px; letter-spacing: .16em; }
+      .progress-info { font-size: 9px; gap: 8px; }
+      .progress-info strong { font-size: 17px; }
+      .story-body { display: grid; grid-template-columns: 1fr; gap: 0; align-content: start; min-height: 0; flex: 1; }
+      .chapter-number { position: absolute; top: 126px; right: 24px; align-items: flex-end; z-index: 0; }
+      .chapter-number .hash { font-size: 8px; margin: 0 0 4px; }
+      .chapter-number .num { font-size: 80px; margin: 0; color: rgba(115,59,77,.10); }
+      .chapter-number .vertical-label { display: none; }
+      .reason-copy { padding: 43px 0 9px; min-height: 285px; }
+      .reason-category { font-size: 8px; padding: 7px 11px; }
+      .reason-text { font-size: clamp(31px, 8.4vw, 49px); max-width: 95%; margin: 23px 0 15px; position: relative; }
+      .reason-aside { font-size: 13px; max-width: 90%; }
+      .art-card { min-height: 0; width: 190px; aspect-ratio: 1; justify-self: end; margin: -4px 8px 0 0; }
+      .art-card::before { inset: 4%; }
+      .art-card::after { inset: 9%; }
+      .art-stamp { width: 48px; height: 48px; font-size: 18px; }
+      .motif { width: 72%; }
+      .story-footer { padding-top: 19px; align-items: center; flex-wrap: wrap; }
+      .footer-left { gap: 5px; }
+      .ghost-btn { padding: 11px 12px; font-size: 9px; }
+      .love-btn { width: 40px; height: 40px; }
+      .nav-group { gap: 6px; }
+      .nav-btn { padding: 12px 14px; font-size: 10px; }
+      .nav-btn.primary { min-width: auto; }
+      .random-link { width: 100%; text-align: center; padding: 6px 0 0; font-size: 8px; }
+      .side-note { display: none; }
+      .flower-secret { bottom: 23%; left: 25%; }
+      .secret-star { top: auto; bottom: 20px; right: 18px; }
+      .footer-credit { display: none; }
+      .finale { padding: 65px 27px 48px; }
+      .finale::after { inset: 12px; }
+      .finale h2 { font-size: 29px; }
+      .finale-letter { font-size: 15px; line-height: 1.8; }
+      .final-ps { font-size: 13px; }
+      .final-ornament { width: 180px; }
+      .toast { bottom: 18px; font-size: 12px; width: max-content; max-width: 90vw; }
+      .milestone { top: 67px; font-size: 12px; max-width: 92vw; white-space: normal; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      .story { padding-left: 17px; padding-right: 17px; }
+      .reason-text { font-size: 30px; }
+      .art-card { width: 165px; }
+      .ghost-btn { padding: 10px; }
+      .nav-btn { padding: 11px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .ambient { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="topbar">
+      
+      <div class="top-actions">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить песню"><span class="sound-dot"></span><span class="sound-label">песня · выкл.</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="eyebrow">Небольшое напоминание для особенного человека</div>
+          <h1 id="heroTitle"><span class="name">Виточка,</span><span class="rest">тебе нельзя грустить.</span></h1>
+          <p class="hero-sub">Мы подготовили для тебя 100 причин улыбнуться. Хотя, если честно, достаточно всего одной — тебя самой.</p>
+          <button class="hero-cta" id="openReasons" type="button"><span>Открыть 100 причин</span><span class="arrow">↗</span></button>
+          <div class="hero-note">Made with love, especially for Vitochka.</div>
+        </div>
+        <div class="hero-art" aria-label="Нежная ботаническая иллюстрация">
+          <div class="art-halo"></div>
+          <div class="art-orbit"><i class="orbit-point one"></i><i class="orbit-point two"></i></div>
+          <svg class="flower-illustration" viewBox="0 0 440 500" role="img" aria-label="Иллюстрация цветка">
+            <defs>
+              <linearGradient id="petalA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e4dc"/><stop offset=".56" stop-color="#d9a5a3"/><stop offset="1" stop-color="#a96878"/></linearGradient>
+              <linearGradient id="petalB" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff0e8"/><stop offset=".7" stop-color="#d9a6a4"/><stop offset="1" stop-color="#b87f89"/></linearGradient>
+              <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#84917b"/><stop offset="1" stop-color="#536653"/></linearGradient>
+            </defs>
+            <path d="M223 203 C237 282 202 365 225 470" fill="none" stroke="url(#stem)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M224 345 C172 302 130 317 111 355 C160 374 199 369 224 345Z" fill="#9ba58d" opacity=".8"/>
+            <path d="M224 395 C265 350 307 355 328 386 C293 411 253 414 224 395Z" fill="#aab09a" opacity=".78"/>
+            <g transform="translate(220 184)">
+              <path d="M0 0 C-87 -103 -164 -53 -111 19 C-77 65 -25 44 0 0Z" fill="url(#petalA)" stroke="#c58b91" stroke-opacity=".35"/>
+              <path d="M0 0 C-64 -128 17 -174 48 -91 C68 -38 42 -7 0 0Z" fill="url(#petalB)" stroke="#c58b91" stroke-opacity=".35"/>
+              <path d="M0 0 C50 -134 134 -108 103 -23 C82 33 37 39 0 0Z" fill="url(#petalA)" stroke="#c58b91" stroke-opacity=".35"/>
+              <path d="M0 0 C145 -35 157 47 76 70 C29 82 8 45 0 0Z" fill="url(#petalB)" stroke="#c58b91" stroke-opacity=".35"/>
+              <path d="M0 0 C92 93 47 160 -18 102 C-57 67 -34 22 0 0Z" fill="url(#petalA)" stroke="#c58b91" stroke-opacity=".35"/>
+              <path d="M0 0 C-26 135 -111 117 -92 39 C-79 -12 -32 -28 0 0Z" fill="url(#petalB)" stroke="#c58b91" stroke-opacity=".35"/>
+              <path d="M0 0 C-121 66 -154 -6 -76 -44 C-27 -68 -5 -37 0 0Z" fill="url(#petalA)" stroke="#c58b91" stroke-opacity=".35"/>
+              <path d="M0 0 C-28 -73 39 -111 69 -46 C83 -14 42 13 0 0Z" fill="#e9bdb3" opacity=".92"/>
+              <circle r="24" fill="#bc8a77"/><circle r="13" fill="#dfb99b"/><circle r="4" fill="#926951"/>
+            </g>
+            <g fill="none" stroke="#a0a18a" stroke-width="1.5" opacity=".65"><path d="M92 430 C60 386 63 351 84 328"/><path d="M345 460 C377 415 371 384 356 363"/></g>
+          </svg>
+          <div class="art-seal" id="heroSeal" title="Тихий секрет">♡</div>
+          <div class="art-caption">a flower for your softer days</div>
+        </div>
+        <div class="scroll-cue"><span></span> листай за нежностью</div>
+        <div class="hero-index">a collection of little reasons · 001—100</div>
+      </section>
+
+      <section class="story" id="story" aria-label="Коллекция причин">
+        <div class="story-head">
+          <div class="story-kicker">a hundred little reasons</div>
+          <div class="progress-info"><span>ТВОЯ КОЛЛЕКЦИЯ</span><strong id="counter">01 / 100</strong></div>
+        </div>
+        <div class="progress-track" aria-label="Прогресс просмотра"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="story-body">
+          <div class="chapter-number"><span class="hash">reason no.</span><span class="num" id="bigNumber">01</span><span class="vertical-label">пожалуйста, улыбайся бережно</span></div>
+          <article class="reason-copy" aria-live="polite" aria-atomic="true">
+            <span class="reason-category" id="category">нежное напоминание</span>
+            <h2 class="reason-text" id="reasonText">Твоя улыбка заслуживает отдельного праздника.</h2>
+            <p class="reason-aside" id="reasonAside">И не обязательно ждать повода. Можно просто так.</p>
+          </article>
+          <div class="art-card" id="artCard">
+            <div class="art-stamp" id="artStamp">№ 01</div>
+            <div class="motif" id="motif"></div>
+            <button class="flower-secret" id="flowerSecret" type="button" aria-label="Раскрыть маленький цветок" title="Кажется, цветок хочет что-то сказать">✿</button>
+          </div>
+        </div>
+        <div class="story-footer">
+          <div class="footer-left">
+            <button class="love-btn" id="heartBtn" type="button" aria-label="Отправить сердечки" title="Немного сердечек">♡</button>
+            <button class="ghost-btn" id="moreLove" type="button">Мне нужно ещё немного любви</button>
+          </div>
+          <div class="nav-group">
+            <button class="nav-btn" id="prevBtn" type="button">← Назад</button>
+            <button class="nav-btn primary" id="nextBtn" type="button">Следующая причина →</button>
+          </div>
+          <button class="random-link" id="randomBtn" type="button">↗ случайная причина</button>
+        </div>
+        <div class="side-note">собрано специально для тебя</div>
+      </section>
+
+      <section class="finale" id="finale" aria-label="Последнее письмо Виточке">
+        <svg class="final-ornament left" viewBox="0 0 200 300" aria-hidden="true"><path d="M100 290 C80 210 120 140 70 72 M94 210 C32 206 20 164 30 134 C72 141 95 169 94 210 M103 152 C159 134 171 95 153 62 C111 77 94 110 103 152 M70 72 C30 63 25 34 44 12 C77 25 88 47 70 72" fill="none" stroke="#f7d9d4" stroke-width="2"/><path d="M70 72 C46 44 64 17 89 20 C104 40 95 63 70 72Z M153 62 C160 29 190 27 196 54 C184 78 167 78 153 62Z" fill="#f7d9d4"/></svg>
+        <svg class="final-ornament right" viewBox="0 0 200 300" aria-hidden="true"><path d="M100 290 C80 210 120 140 70 72 M94 210 C32 206 20 164 30 134 C72 141 95 169 94 210 M103 152 C159 134 171 95 153 62 C111 77 94 110 103 152" fill="none" stroke="#f7d9d4" stroke-width="2"/><path d="M70 72 C46 44 64 17 89 20 C104 40 95 63 70 72Z" fill="#f7d9d4"/></svg>
+        <div class="final-eyebrow">and one last thing, vitochka</div>
+        <h2>И если вдруг ни одна из этих ста причин сегодня не сработала, знай одну вещь...</h2>
+        <div class="finale-letter">Тебе не нужно быть весёлой каждую секунду.
+
+Не нужно всегда улыбаться, быть сильной или делать вид, что всё хорошо.
+
+Ты можешь грустить. Можешь уставать. Можешь иногда просто ничего не хотеть.
+
+Но никогда не забывай, насколько ты прекрасна.
+
+Впереди ещё столько красивых дней, случайных радостей, смешных моментов, вкусной еды, приятных встреч и воспоминаний, которые ещё только предстоит создать.
+
+<strong>Пожалуйста, береги себя, Виточка.</strong>
+
+<strong>Ты очень-очень дорога. ♡</strong></div>
+        <p class="final-ps">P.S. Если снова захочется грустить — перечитай всё сначала. У нас тут, между прочим, целых 100 аргументов.</p>
+        <button class="hug-btn" id="hugBtn" type="button">Обнять Виточку через экран ♡</button>
+        <div class="hug-message" id="hugMessage" aria-live="polite">ОБНИМАЮ. И НИКУДА НЕ ОТПУСКАЮ (ну хотя бы виртуально).</div>
+        <button class="restart-btn" id="restartBtn" type="button">прочитать сначала · 01—100</button>
+      </section>
+    </main>
+  </div>
+  <div class="footer-credit">a small internet museum of you · ♡</div>
+  <div class="secret-star" id="secretStar" role="button" tabindex="0" aria-label="Секретная звёздочка" title="Псс...">✧</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="milestone" id="milestone" role="status"></div>
+  <div class="secret-overlay" id="secretOverlay" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+    <div class="secret-card">
+      <div class="secret-symbol" id="secretSymbol">✧</div>
+      <h3 id="secretTitle">Маленький секрет</h3>
+      <p id="secretMessage">Ты очень важна. Даже в те дни, когда сама об этом забываешь.</p>
+      <button class="secret-close" id="secretClose" type="button">забрать с собой ♡</button>
+    </div>
+  </div>
+
+  <audio id="vitochkaSong" preload="auto" loop><source src="./eto-lyubov-skriptonit.mp3" type="audio/mpeg"></audio>
+  <script>
+    (() => {
+      'use strict';
+      const reasons = [
+        ['нежное напоминание', 'Твоя улыбка заслуживает отдельного праздника.', 'И не обязательно ждать повода. Можно просто так.', 'flower'],
+        ['маленькая радость', 'Где-то уже остывает кофе, который ещё не знает, что станет твоим любимым.', 'У него большие планы на ваше знакомство.', 'cup'],
+        ['важное наблюдение', 'Мир без твоего смеха был бы подозрительно похож на библиотеку в понедельник.', 'Тихо, чинно и совершенно не тот вайб.', 'sun'],
+        ['комплимент от природы', 'Даже самые красивые цветы иногда смотрят на тебя с профессиональной завистью.', 'Им, конечно, неловко это признавать.', 'flower'],
+        ['масштаб чувств', 'Тебе положено столько счастья, сколько звёзд помещается в одном ясном небе.', 'И да, мы проверили: это очень много.', 'stars'],
+        ['спойлер будущего', 'Впереди есть день, который окажется намного лучше, чем ты сейчас ожидаешь.', 'Сюжет ещё даже не показал лучшие сцены.', 'sun'],
+        ['чья-то правда', 'Кто-то очень рад, что ты существуешь. Не за что-то — просто за то, что ты есть.', 'Это не маленькая вещь. Это целая вселенная.', 'heart'],
+        ['без условий', 'Тебе необязательно быть идеальной, чтобы быть совершенно невероятной.', 'Можно быть сонной, растрёпанной и всё равно прекрасной.', 'ribbon'],
+        ['планы вселенной', 'Жизнь припасла для тебя сюрпризы, о которых пока даже не написан синопсис.', 'Надеемся, там будет хороший саундтрек и десерт.', 'envelope'],
+        ['главный аргумент', 'Виточка — это уже сама по себе веская причина улыбнуться.', 'Возражения не принимаются. Но обниматься можно.', 'heart'],
+        ['научный факт', 'Твой голос способен сделать обычное «ну привет» самым приятным событием дня.', 'Исследование проведено сердцем, выборка убедительная.', 'moon'],
+        ['маленькая роскошь', 'Ты заслуживаешь завтрак, который не нужно есть на бегу.', 'И чтобы тост не падал маслом вниз. Вообще никогда.', 'cup'],
+        ['честный комплимент', 'В тебе есть редкое сочетание нежности и характера — и это очень красиво.', 'Мягкость не отменяет силы. Наоборот.', 'flower'],
+        ['серьёзный аргумент', 'У грусти сегодня нет записи. А у тебя — право перенести её на неопределённый срок.', 'Администратор хорошего настроения уже предупреждён.', 'ticket'],
+        ['про уют', 'Где-то ждёт плед, который идеально подходит под твоё «сегодня я никуда».', 'И он абсолютно на твоей стороне.', 'moon'],
+        ['лёгкая дерзость', 'Если бы очарование облагалось налогом, тебе бы давно понадобился отдельный бухгалтер.', 'И, вероятно, международный отдел.', 'spark'],
+        ['про твой смех', 'Твой смех — тот самый звук, который хочется случайно услышать ещё раз.', 'Желательно много раз и без повода.', 'sound'],
+        ['важное разрешение', 'Сегодня можно сделать меньше, чем планировала, и всё равно быть молодцом.', 'Ты человек, а не приложение для продуктивности.', 'ribbon'],
+        ['вкус жизни', 'В мире всё ещё существуют клубника, горячие булочки и соус, который хочется доесть хлебом.', 'Не будем недооценивать эти аргументы.', 'berry'],
+        ['чистая магия', 'Ты умеешь делать обычный момент чуть-чуть особенным — просто своим присутствием.', 'Это талант, который не помещается в резюме.', 'spark'],
+        ['про красоту', 'У тебя своя красота: не по линейке, не по трендам, а по ощущению «это она».', 'Именно такую невозможно перепутать.', 'flower'],
+        ['разумный довод', 'Даже самый длинный день заканчивается. А завтра можно начать с чистого листа и вкусного чая.', 'Лист можно начать с середины. Мы не строгие.', 'sun'],
+        ['почти философия', 'Ты не обязана расцветать каждый день. Даже сад иногда просто набирается сил.', 'И никто не требует от него отчёта.', 'flower'],
+        ['на всякий случай', 'У тебя ещё не случился тот самый вечер, когда всё складывается удивительно хорошо.', 'Оставим ему место в календаре.', 'moon'],
+        ['четверть пути', 'Ты уже четверть пути к осознанию собственного величия.', 'Скромность, конечно, украшает. Но сегодня можно без неё.', 'crown'],
+        ['про случайности', 'Впереди ещё будут случайные песни, которые попадут прямо в сердце.', 'И ты будешь слушать их на повторе. Разумеется.', 'sound'],
+        ['очень по делу', 'Тебе можно купить себе цветы без повода. Повод — ты сама.', 'Флористу достаточно сказать: «для Виточки».', 'flower'],
+        ['смешная математика', 'Один твой хороший день способен окупить примерно семь плохих понедельников.', 'Калькулятор эмоциональных выгод не врёт.', 'spark'],
+        ['про близость', 'Есть люди, рядом с которыми можно просто быть. Ты заслуживаешь побольше таких людей.', 'Без необходимости заслуживать место рядом.', 'heart'],
+        ['маленькая победа', 'Ты уже пережила дни, которые казались непосильными. Посмотри, какая ты упрямая красотка.', 'Да, это комплимент твоей внутренней боевой булочке.', 'crown'],
+        ['про вкусное', 'Где-то существует идеальная картошка фри. И однажды вы обязательно встретитесь.', 'Пусть будет горячей, хрустящей и только твоей.', 'berry'],
+        ['про нежность', 'Твоя доброта не становится слабее от того, что ты иногда устаёшь.', 'Себе её тоже можно оставлять. Особенно себе.', 'heart'],
+        ['маленькая магия', 'Ты можешь однажды проснуться и обнаружить, что проблема стала меньше, чем казалась ночью.', 'Ночь умеет драматизировать. Такая у неё работа.', 'moon'],
+        ['важное напоминание', 'Тебе не нужно отвечать всем, всё успевать и быть доступной круглосуточно.', 'Даже у самых любимых людей есть режим «не беспокоить».', 'envelope'],
+        ['про стиль', 'Ты могла бы прийти в комнату в самом обычном свитере — и всё равно быть её красивой деталью.', 'Свитер просто счастлив оказаться в кадре.', 'ribbon'],
+        ['пункт назначения', 'Впереди есть место, где тебе станет спокойно. Может быть, море. Может, кухня. Может, чьи-то объятия.', 'Главное — ты туда доберёшься.', 'sun'],
+        ['в меру абсурда', 'Голуби не знают, насколько им повезло, что ты не работаешь их начальницей.', 'Дисциплина на площади была бы железной.', 'bird'],
+        ['про музыку', 'У каждой твоей версии — даже грустной — есть право на собственный плейлист.', 'И право пропустить трек, который бесит.', 'sound'],
+        ['научное открытие', 'Тебе идёт быть собой. Это пока единственный тренд, который не устаревает.', 'Модные журналы могут закрываться.', 'spark'],
+        ['про отдых', 'Пять минут ничего не делать — это не провал. Это техобслуживание чудесного человека.', 'Пожалуйста, не выключай себя ради дедлайна.', 'moon'],
+        ['про будущее', 'Ты ещё попробуешь что-нибудь новое и неожиданно подумаешь: «А ведь мне это нравится».', 'Новые главы иногда начинаются с любопытства.', 'envelope'],
+        ['про твою силу', 'Твоя сила не в том, чтобы никогда не падать духом, а в том, что ты умеешь к себе возвращаться.', 'Маленькими шагами — тоже считается.', 'ribbon'],
+        ['подарок дня', 'Сегодня можно выбрать самое красивое пирожное, а не то, которое «разумнее».', 'Пусть разум немного посидит в сторонке.', 'berry'],
+        ['про детали', 'Твои маленькие привычки, смешные словечки и особенные взгляды делают тебя именно тобой.', 'Из таких мелочей и собирается любимый человек.', 'spark'],
+        ['против хандры', 'Плохое настроение — гость, а не владелец квартиры. Не обязано оставаться навсегда.', 'И тапочки ему выдавать необязательно.', 'key'],
+        ['про тепло', 'Кто-то обязательно вспомнит о тебе в самый обычный момент и улыбнётся.', 'Ты умеешь оставаться в людях хорошим теплом.', 'heart'],
+        ['очень важное', 'Тебе не надо уменьшать себя, чтобы кому-то было удобнее.', 'Занимай своё место. Оно твоё.', 'crown'],
+        ['неожиданный бонус', 'Однажды ты найдёшь в кармане деньги, про которые забыла.', 'Это будет маленькая финансовая встреча с прошлой собой.', 'coin'],
+        ['про мечты', 'Даже если планы изменились, это не значит, что красивые вещи отменяются.', 'Иногда маршрут становится интереснее после поворота.', 'star'],
+        ['половина пройдена', 'Половина пройдена. Надеемся, ты уже улыбаешься, вредина.', 'Если нет — мы приготовили ещё пятьдесят аргументов и очень терпеливы.', 'crown'],
+        ['про уютные вечера', 'Впереди ещё будет вечер с любимым фильмом, мягким светом и полным отсутствием срочных дел.', 'Пусть никто не спросит: «ты ещё не спишь?»', 'moon'],
+        ['про заботу', 'Ты заслуживаешь заботы не только тогда, когда совсем плохо.', 'Профилактическая нежность — тоже медицина для души.', 'heart'],
+        ['веский аргумент', 'На свете слишком много красивых рассветов, чтобы пропустить все из-за одного тяжёлого вечера.', 'Хотя один рассвет можно встретить из-под одеяла.', 'sun'],
+        ['про любопытство', 'Есть книга, которую ты ещё не открыла, но она однажды попадёт в нужный момент.', 'Пусть закладка будет красивой.', 'book'],
+        ['немного юмора', 'У тебя есть полное право быть сегодня не лучшей версией себя, а версией в пижаме.', 'Премиум-комплектация: тапочки и что-нибудь вкусное.', 'ribbon'],
+        ['про тебя', 'Тебя невозможно заменить другой Виточкой. Даже если очень постараться и дать ей тот же шарфик.', 'Оригинал всегда один.', 'flower'],
+        ['маленький прогноз', 'Скоро будет момент, когда ты засмеёшься так внезапно, что сама удивишься.', 'Пожалуйста, не пугай окружающих своей внезапной красотой.', 'sound'],
+        ['про границы', 'Слово «нет» тоже может быть красивым. Особенно когда оно бережёт тебя.', 'Твоё спокойствие — достаточная причина.', 'key'],
+        ['вкусное будущее', 'Ты ещё попробуешь блюдо, после которого захочется закрыть глаза и сказать: «вот это да».', 'И, возможно, заказать добавку. Это важно.', 'berry'],
+        ['про маленькие победы', 'Твои незаметные усилия тоже считаются, даже если никто не поставил им лайк.', 'Мы поставили. Сразу много.', 'spark'],
+        ['красивое совпадение', 'В какой-то день нужная песня включится ровно в тот момент, когда она будет нужна.', 'У вселенной иногда неплохой музыкальный вкус.', 'sound'],
+        ['про принятие', 'Ты можешь передумать, изменить план и выбрать себя заново.', 'Это не непостоянство. Это право жить.', 'ribbon'],
+        ['очень серьёзно', 'Если бы за очаровательное закатывание глаз давали медали, у тебя была бы целая витрина.', 'И отдельная полка за выразительность.', 'medal'],
+        ['про новые места', 'Есть улица, на которой ты ещё не была, и кафе, где тебе однажды подадут любимый десерт.', 'Пусть столик будет у окна.', 'map'],
+        ['про доброту к себе', 'Ты бы никогда не говорила с подругой так строго, как иногда говоришь с собой.', 'Попробуй сегодня сменить тон. Ты заслужила.', 'heart'],
+        ['почти волшебство', 'Иногда один тёплый душ, чистая постель и открытое окно могут немного починить день.', 'Не весь мир. Но хотя бы его уголок.', 'moon'],
+        ['абсолютный факт', 'У тебя слишком хороший вкус, чтобы выбирать грусть в качестве единственного аксессуара.', 'Пусть сегодня будет что-нибудь блестящее.', 'spark'],
+        ['про поддержку', 'Ты не обязана проходить всё в одиночку. Можно попросить руку — и не объяснять красиво почему.', 'Просто «побудь со мной» уже достаточно.', 'hands'],
+        ['про твои глаза', 'В твоих глазах есть то самое выражение, из-за которого хочется дослушать даже самую длинную историю.', 'Даже историю про странный сон.', 'star'],
+        ['смешной бонус', 'Кошки где-то мурлычут, не подозревая, что могли бы сделать твой вечер ещё лучше.', 'Это можно исправить знакомством с котом.', 'cat'],
+        ['про надежду', 'Не всё хорошее приходит громко. Иногда оно начинается с тихого сообщения: «ты как?»', 'Пусть таких сообщений будет больше.', 'envelope'],
+        ['про смелость', 'Ты можешь бояться и всё равно сделать шаг. Смелость не обязана выглядеть бесстрашной.', 'Иногда она выглядит как дрожащие колени и красивый маникюр.', 'ribbon'],
+        ['маленькое чудо', 'В мире существуют запах дождя, свежего хлеба и любимого человека рядом.', 'У каждого из них есть талант возвращать в момент.', 'rain'],
+        ['про красоту внутри', 'Твоя способность замечать хорошее — отдельная форма красоты.', 'Даже если сегодня она спряталась под одеялом.', 'flower'],
+        ['разрешение на паузу', 'Можно поставить жизнь на паузу, попить воды и посмотреть в окно.', 'Срочность иногда просто громко говорит.', 'moon'],
+        ['про праздник', 'Тебе можно устроить маленький праздник во вторник. Или в среду. Или в 14:37.', 'Календарь не имеет права голоса.', 'confetti'],
+        ['про воспоминания', 'Ты ещё создашь воспоминание, к которому потом захочется мысленно возвращаться.', 'Оно пока готовится за кулисами.', 'photo'],
+        ['неожиданный комплимент', 'У тебя очень красивое умение быть настоящей. Без лишнего блеска и правильных поз.', 'Настоящее всегда заметно.', 'flower'],
+        ['про выбор', 'Сегодня можно выбрать не «как правильно», а «как мне будет бережнее».', 'Очень взрослое и очень красивое решение.', 'key'],
+        ['очень смешное', 'Если бы у вселенной был чат поддержки, мы бы уже написали туда: «сделайте Виточке хорошо, пожалуйста».', 'И приложили бы сто скриншотов причин.', 'message'],
+        ['про тепло рук', 'Тебе ещё предстоит держать в ладонях что-то очень тёплое: чашку, чью-то руку или летний солнечный луч.', 'Пусть это случится скорее.', 'hands'],
+        ['про лёгкость', 'Ты не должна заслуживать право на лёгкость. Она не приз за идеальное поведение.', 'Можно просто разрешить себе выдохнуть.', 'feather'],
+        ['про любимые мелочи', 'Твой любимый вкус, любимый цвет и любимая песня заслуживают места в каждом сезоне.', 'И никаких «это уже не модно».', 'berry'],
+        ['ты — не список дел', 'Твоя ценность не меняется от количества галочек в списке задач.', 'Даже если там сегодня только «поесть». Особенно если поесть.', 'note'],
+        ['немного дерзости', 'Ты можешь быть чьим-то самым любимым уведомлением.', 'И уж точно заслуживаешь, чтобы тебе отвечали не через три рабочих эпохи.', 'message'],
+        ['позволь себе', 'Можно надеть красивое бельё просто под обычную одежду. Красота иногда знает секреты.', 'И этот секрет только твой.', 'ribbon'],
+        ['про добрые слова', 'Твои слова могут кому-то помочь больше, чем ты замечаешь.', 'Пожалуйста, не забывай направлять часть этих слов себе.', 'letter'],
+        ['финишная прямая', 'Осталось совсем немного. Но вообще-то ты заслуживаешь ещё тысячу причин.', 'Мы бы продолжили, но решили оставить немного места для твоих собственных.', 'crown'],
+        ['про путь', 'Необязательно видеть всю дорогу, чтобы сделать следующий маленький шаг.', 'Достаточно видеть, куда поставить ногу. Или тапочек.', 'footprint'],
+        ['про кино', 'Где-то ждёт фильм, который станет твоим уютным «пересмотреть ещё раз».', 'Даже если ты уже знаешь все реплики.', 'film'],
+        ['маленькая награда', 'Ты заслуживаешь похвалы не только за результат, но и за то, что старалась.', 'Особенно за то, что продолжала быть собой.', 'medal'],
+        ['про людей', 'Есть люди, которым не нужно объяснять твою тишину. Пусть их будет рядом больше.', 'С ними можно просто дышать.', 'heart'],
+        ['вкусная истина', 'Ни один жизненный кризис не должен мешать тебе съесть что-нибудь вкусное.', 'Сначала поесть. Потом уже драматично смотреть в окно.', 'berry'],
+        ['про твою уникальность', 'Твой способ видеть мир — один-единственный. И миру повезло, что он существует.', 'Не меняй объектив ради чужих фильтров.', 'eye'],
+        ['про заботу о себе', 'Вода, сон, еда и доброе слово себе — не мелочи. Это базовая комплектация.', 'Пожалуйста, обновляй её регулярно.', 'cup'],
+        ['чуть-чуть волшебства', 'Иногда жизнь меняется от одного «а давай попробуем».', 'Пусть однажды это будет начало чего-то прекрасного.', 'spark'],
+        ['ты имеешь право', 'Ты имеешь право не сиять. Даже луна иногда показывает только тонкий месяц.', 'И всё равно остаётся луной.', 'moon'],
+        ['про объятия', 'Где-то есть объятие, в котором можно наконец перестать держать всё на себе.', 'Пусть оно найдёт тебя в нужный момент.', 'hands'],
+        ['последний маленький секрет', 'И даже сейчас, читая это, ты уже делаешь мир чуточку теплее.', 'Вот такая у тебя тихая, совершенно незаконная суперсила.', 'heart'],
+        ['главный аргумент', 'Потому что миру пиздец без твоей улыбки, и ты это знаешь.', 'Вот теперь никаких сомнений. Финальная точка, конфетти и виртуальные объятия.', 'final']
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const hero = $('home'), story = $('story'), finale = $('finale');
+      const counter = $('counter'), bigNumber = $('bigNumber'), category = $('category'), reasonText = $('reasonText'), reasonAside = $('reasonAside'), progressFill = $('progressFill'), motif = $('motif'), artStamp = $('artStamp'), artCard = $('artCard');
+      const prevBtn = $('prevBtn'), nextBtn = $('nextBtn'), randomBtn = $('randomBtn');
+      const MILESTONES = {25:'Ты уже четверть пути к осознанию собственного величия.', 50:'Половина пройдена. Надеемся, ты уже улыбаешься, вредина.', 75:'Осталось совсем немного. Но вообще-то ты заслуживаешь ещё тысячу причин.'};
+      const LOVE_NOTES = [
+        'Ты важна. Не за достижения, не за хорошее настроение. Просто потому что ты — это ты.',
+        'Можно выдохнуть. Прямо сейчас от тебя ничего не требуется, кроме заботы о себе.',
+        'Пусть сегодня к тебе будет столько же нежности, сколько ты даришь миру.',
+        'Ты не сложная. Ты живая. И это гораздо интереснее.',
+        'Маленькое напоминание: ты не обязана справляться красиво. Достаточно справляться как получается.',
+        'Твоё место в этом мире не нужно заслуживать. Оно уже есть.'
+      ];
+      const SECRET_NOTES = [
+        ['✧','Ты очень важна','Даже в те дни, когда сама об этом забываешь. Особенно в такие дни.'],
+        ['♡','Тебя можно любить уставшей','Не только нарядной, весёлой и собранной. В любой версии тебя есть что-то драгоценное.'],
+        ['✿','Маленький прогноз','В ближайшем будущем тебя ждёт что-то приятное. Не спрашивай откуда знаем — у нас цветочная разведка.'],
+        ['☾','Тихое напоминание','Не торопись становиться счастливой. Сначала просто побудь в безопасности и тепле.']
+      ];
+      const CATEGORIES = ['flower','cup','sun','stars','heart','ribbon','envelope','ticket','moon','spark','berry','crown','sound','key','bird','coin','star','book','medal','map','hands','cat','rain','confetti','photo','feather','note','message','letter','footprint','film','eye'];
+      let current = 0;
+      let maxViewed = 0;
+      let visited = new Set();
+      let stage = 'hero';
+      let toastTimer = null, milestoneTimer = null, audioCtx = null, musicNodes = [], musicOn = false;
+      let secretIndex = 0;
+      const storageKey = 'vitochka-love-museum-v1';
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Decorative falling petals; no external image dependencies.
+      if (!reduceMotion) {
+        const ambient = $('ambient');
+        for (let i=0; i<17; i++) {
+          const p = document.createElement('i'); p.className='petal';
+          p.style.left = (Math.random()*100)+'%'; p.style.animationDelay = (-Math.random()*34)+'s'; p.style.animationDuration = (22+Math.random()*25)+'s';
+          p.style.opacity = (.18+Math.random()*.32).toFixed(2); p.style.transform = `scale(${.55+Math.random()*.9})`;
+          ambient.appendChild(p);
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(storageKey, JSON.stringify({current, maxViewed, visited:[...visited], stage})); } catch (_) { /* private browsing can disable storage; the page still works */ }
+      }
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          if (saved && Number.isInteger(saved.current) && saved.current >= 0 && saved.current < 100) {
+            current = saved.current; maxViewed = Math.min(100, Math.max(0, saved.maxViewed || 0));
+            if (Array.isArray(saved.visited)) visited = new Set(saved.visited.filter(n => Number.isInteger(n) && n>=0 && n<100));
+            if (saved.stage === 'story' && visited.size) { stage = 'story'; showStory(false); }
+            else if (saved.stage === 'finale' && maxViewed >= 100) { stage = 'finale'; showFinale(false); }
+          }
+        } catch (_) { /* ignore invalid saved data */ }
+      }
+      function showHero() { stage='hero'; hero.style.display='grid'; story.classList.remove('active'); finale.classList.remove('active'); finale.style.display='none'; saveState(); window.scrollTo({top:0, behavior: reduceMotion?'auto':'smooth'}); }
+      function showStory(animate=true) {
+        stage='story'; hero.style.display='none'; finale.classList.remove('active'); finale.style.display='none';
+        story.classList.add('active');
+        renderReason(animate);
+        window.scrollTo({top:0, behavior: reduceMotion?'auto':'smooth'});
+        saveState();
+      }
+      function showFinale(animate=true) {
+        stage='finale'; hero.style.display='none'; story.classList.remove('active'); finale.style.display='flex';
+        if (animate) { finale.classList.remove('active'); void finale.offsetWidth; }
+        finale.classList.add('active');
+        window.scrollTo({top:0, behavior: reduceMotion?'auto':'smooth'});
+        if (animate) celebrate(window.innerWidth/2, window.innerHeight*.28, 27);
+        saveState();
+      }
+      function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+      function decorateText(text) {
+        let safe = escapeHtml(text);
+        if (current === 99) safe = safe.replace('пиздец', '<em>пиздец</em>');
+        else safe = safe.replace(/(улыбк\w*|счасть\w*|нежност\w*|Виточк\w*)/i, '<em>$1</em>');
+        return safe;
+      }
+      function motifSvg(type, idx) {
+        const n = idx+1;
+        const common = 'stroke="#875666" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+        const svgs = {
+          flower:`<g ${common}><path d="M100 170 C94 130 108 105 100 74"/><path d="M101 141 C71 112 46 126 43 148 C66 160 87 157 101 141Z" fill="#a7ad96" fill-opacity=".46"/><path d="M100 170 C65 150 63 117 84 109 C102 104 119 133 100 170Z" fill="#dbb2a9"/><path d="M100 170 C84 129 111 94 134 112 C144 130 126 158 100 170Z" fill="#edcfc4"/><path d="M100 170 C124 140 157 150 151 174 C143 193 116 189 100 170Z" fill="#d5a0a0"/><path d="M100 170 C119 195 104 223 82 211 C66 198 79 176 100 170Z" fill="#e8bfb4"/><path d="M100 170 C72 195 48 177 59 157 C72 142 91 153 100 170Z" fill="#c98d94"/><circle cx="100" cy="169" r="13" fill="#c49a78" stroke="none"/></g>`,
+          cup:`<g ${common}><path d="M53 93 H138 L128 165 Q95 183 64 165Z" fill="#f7e4dc"/><path d="M138 107 H151 Q169 112 158 139 Q151 152 132 147"/><path d="M72 84 C61 65 84 59 72 42 M101 84 C90 65 113 59 101 42 M127 84 C116 65 139 59 127 42"/><path d="M65 181 H138"/><path d="M73 105 Q100 117 130 105" stroke="#bd8890"/></g>`,
+          sun:`<g ${common}><circle cx="100" cy="113" r="39" fill="#e9c3aa" stroke="none"/><circle cx="100" cy="113" r="53" stroke-dasharray="1 10" stroke-width="4"/><path d="M100 39 V25 M100 201 V187 M26 113 H12 M188 113 H174 M48 61 L38 51 M162 175 L152 165 M152 61 L162 51 M38 175 L48 165"/><path d="M84 118 Q100 129 116 118"/></g>`,
+          stars:`<g ${common}><path d="M100 28 L112 87 L171 100 L112 113 L100 172 L88 113 L29 100 L88 87Z" fill="#dfb7a9"/><path d="M153 145 L159 166 L180 172 L159 178 L153 199 L147 178 L126 172 L147 166Z" fill="#c78e96"/><path d="M43 40 L48 56 L64 61 L48 66 L43 82 L38 66 L22 61 L38 56Z" fill="#c78e96"/></g>`,
+          heart:`<g ${common}><path d="M100 175 C73 152 32 121 48 82 C60 53 89 64 100 88 C114 61 145 54 158 83 C176 121 127 157 100 175Z" fill="#d8a4a4"/><path d="M67 100 Q78 83 92 100" stroke="#fff1e9" stroke-width="3"/></g>`,
+          ribbon:`<g ${common}><path d="M77 62 Q100 35 123 62 Q145 88 100 110 Q55 88 77 62Z" fill="#e5c7bc"/><path d="M82 103 L70 184 L99 163 L112 188 L118 105" fill="#d1a0a0"/><path d="M100 60 Q89 78 100 91 Q112 78 100 60Z" fill="#fff0e8"/></g>`,
+          envelope:`<g ${common}><rect x="37" y="72" width="126" height="88" rx="3" fill="#f4dfd5"/><path d="M39 78 L100 126 L161 78"/><path d="M39 156 L86 113 M161 156 L114 113"/><path d="M100 99 C91 88 74 94 80 107 C85 118 100 124 100 124 C100 124 115 118 120 107 C126 94 109 88 100 99Z" fill="#c98e96" stroke="none"/></g>`,
+          moon:`<g ${common}><path d="M135 43 C78 50 56 119 93 159 C120 189 166 171 179 143 C140 160 99 128 103 91 C105 69 117 52 135 43Z" fill="#e5c2b5"/><path d="M47 61 L52 75 L66 80 L52 85 L47 99 L42 85 L28 80 L42 75Z" fill="#c58c96"/><circle cx="151" cy="65" r="4" fill="#c58c96" stroke="none"/></g>`,
+          spark:`<g ${common}><path d="M100 24 C112 78 125 91 177 104 C125 117 112 130 100 184 C88 130 75 117 23 104 C75 91 88 78 100 24Z" fill="#e7c6ae"/><path d="M160 146 L166 165 L185 171 L166 177 L160 196 L154 177 L135 171 L154 165Z" fill="#ca9298"/></g>`,
+          berry:`<g ${common}><path d="M100 72 C57 51 35 90 55 134 C70 169 91 188 100 188 C109 188 130 169 145 134 C165 90 143 51 100 72Z" fill="#bc7d87"/><path d="M100 72 Q76 44 55 54 Q79 77 100 72 Q121 42 146 55 Q128 78 100 72Z" fill="#89967d"/><g fill="#f3d9ba" stroke="none"><ellipse cx="76" cy="107" rx="2" ry="4"/><ellipse cx="110" cy="95" rx="2" ry="4"/><ellipse cx="128" cy="126" rx="2" ry="4"/><ellipse cx="92" cy="145" rx="2" ry="4"/><ellipse cx="68" cy="137" rx="2" ry="4"/></g></g>`,
+          crown:`<g ${common}><path d="M40 143 L28 67 L75 103 L100 42 L126 103 L173 67 L160 143Z" fill="#dfc2a4"/><path d="M43 153 H157 V168 H43Z" fill="#c48e91"/><circle cx="100" cy="44" r="6" fill="#c48e91" stroke="none"/><circle cx="28" cy="67" r="5" fill="#c48e91" stroke="none"/><circle cx="173" cy="67" r="5" fill="#c48e91" stroke="none"/></g>`,
+          sound:`<g ${common}><path d="M42 111 H67 L104 77 V155 L67 122 H42Z" fill="#dfb8ad"/><path d="M125 94 Q149 115 125 137 M143 76 Q183 115 143 155"/><circle cx="100" cy="115" r="4" fill="#9a6476" stroke="none"/></g>`,
+          key:`<g ${common}><circle cx="76" cy="93" r="34" fill="#e4c4ae"/><circle cx="76" cy="93" r="12"/><path d="M104 117 L161 174 M140 153 L153 140 M151 164 L164 151"/></g>`,
+          bird:`<g ${common}><path d="M42 131 C53 82 119 63 158 103 C138 101 122 112 112 130 C93 163 58 164 42 131Z" fill="#d7b6aa"/><path d="M95 111 Q67 79 53 72 Q66 110 83 129" fill="#b2af9c"/><path d="M150 103 L179 94 L160 117" fill="#c58e82"/><circle cx="137" cy="102" r="3" fill="#6b4857" stroke="none"/></g>`,
+          coin:`<g ${common}><circle cx="100" cy="112" r="66" fill="#e6c9a1"/><circle cx="100" cy="112" r="54"/><path d="M117 79 Q92 62 77 83 Q64 101 94 113 Q128 126 111 146 Q96 165 73 145 M100 66 V159" stroke="#96745e" stroke-width="3"/></g>`,
+          star:`<g ${common}><path d="M100 31 L119 83 L174 85 L131 119 L146 173 L100 141 L54 173 L69 119 L26 85 L81 83Z" fill="#e6c4a8"/><circle cx="100" cy="104" r="10" fill="#fff1e6" stroke="none"/></g>`,
+          book:`<g ${common}><path d="M38 61 Q72 47 100 70 V167 Q68 145 38 160Z" fill="#e6c9bd"/><path d="M162 61 Q128 47 100 70 V167 Q132 145 162 160Z" fill="#d3a5a0"/><path d="M100 70 V168"/><path d="M53 84 Q75 79 86 89 M53 103 Q75 98 86 108 M147 84 Q125 79 114 89 M147 103 Q125 98 114 108"/></g>`,
+          medal:`<g ${common}><path d="M72 34 L94 88 L65 100 L47 53Z" fill="#d6a5a0"/><path d="M128 34 L106 88 L135 100 L153 53Z" fill="#e5c7ac"/><circle cx="100" cy="128" r="47" fill="#e6c69d"/><circle cx="100" cy="128" r="34"/><path d="M100 102 L108 119 L127 122 L113 136 L116 155 L100 146 L84 155 L87 136 L73 122 L92 119Z" fill="#ba8990" stroke="none"/></g>`,
+          map:`<g ${common}><path d="M40 64 L82 48 L120 65 L161 49 V162 L120 178 L82 161 L40 177Z" fill="#e4cbbd"/><path d="M82 48 V161 M120 65 V178"/><path d="M101 83 C83 83 82 109 101 130 C120 109 119 83 101 83Z" fill="#c68f93"/><circle cx="101" cy="101" r="7" fill="#fff1e6" stroke="none"/></g>`,
+          hands:`<g ${common}><path d="M38 124 Q47 91 70 107 L98 133 L107 120 Q124 103 139 118 L163 142 Q170 151 158 162 L122 186 Q104 193 89 179 L47 148 Q35 139 38 124Z" fill="#e6c6b8"/><path d="M80 118 Q100 91 122 115 M91 131 Q111 113 132 132"/></g>`,
+          cat:`<g ${common}><path d="M52 91 L43 46 L82 67 Q100 60 118 67 L157 46 L148 95 Q165 140 131 166 Q100 190 69 166 Q35 140 52 91Z" fill="#e5c7b9"/><path d="M76 117 Q82 125 89 117 M111 117 Q118 125 124 117 M95 133 L105 133 L100 141Z"/><path d="M67 137 L34 130 M69 147 L39 151 M133 137 L166 130 M131 147 L161 151"/></g>`,
+          rain:`<g ${common}><path d="M53 112 C53 82 82 66 104 78 C118 49 165 67 161 105 C184 116 172 149 148 149 H64 C38 149 31 123 53 112Z" fill="#d9c8c0"/><path d="M69 168 L62 187 M101 168 L94 187 M133 168 L126 187" stroke="#8a9ba0" stroke-width="3"/></g>`,
+          confetti:`<g ${common}><path d="M41 62 L56 42 L68 64 L54 83Z" fill="#d9a3a0"/><path d="M139 46 L158 57 L148 78 L129 66Z" fill="#e5c9a9"/><path d="M47 145 L67 132 L77 155 L58 169Z" fill="#e6b5ad"/><path d="M142 143 L162 132 L171 153 L151 165Z" fill="#d4b8aa"/><path d="M100 79 C79 59 53 88 100 132 C147 88 121 59 100 79Z" fill="#bc8590"/></g>`,
+          photo:`<g ${common}><rect x="42" y="48" width="116" height="128" rx="3" fill="#e4c7b8" transform="rotate(-6 100 110)"/><rect x="55" y="60" width="90" height="84" fill="#f5e5db" transform="rotate(-6 100 110)"/><circle cx="104" cy="95" r="21" fill="#d5a4a1"/><path d="M72 137 Q102 104 131 137" fill="#aab09c" stroke="none"/><path d="M72 157 H129"/></g>`,
+          feather:`<g ${common}><path d="M58 171 C41 104 86 43 151 40 C154 106 120 155 58 171Z" fill="#e6c7bb"/><path d="M58 171 L143 52 M86 133 L61 103 M106 108 L84 78 M124 83 L109 61 M94 125 L130 142 M112 98 L148 111"/></g>`,
+          note:`<g ${common}><path d="M58 42 H129 L151 66 V178 H58Z" fill="#f0ddd2"/><path d="M129 42 V66 H151"/><path d="M76 91 H132 M76 111 H132 M76 131 H117"/><path d="M84 157 C94 144 106 148 111 159" stroke="#c58e96" stroke-width="3"/></g>`,
+          message:`<g ${common}><path d="M41 55 H159 Q169 55 169 66 V137 Q169 148 158 148 H95 L64 174 V148 H42 Q31 148 31 137 V66 Q31 55 41 55Z" fill="#e7c9bd"/><circle cx="69" cy="102" r="5" fill="#9a6575" stroke="none"/><circle cx="100" cy="102" r="5" fill="#9a6575" stroke="none"/><circle cx="131" cy="102" r="5" fill="#9a6575" stroke="none"/></g>`,
+          letter:`<g ${common}><path d="M53 42 H147 V176 H53Z" fill="#f0dfd5"/><path d="M68 72 H132 M68 91 H132 M68 110 H124 M68 129 H132"/><path d="M100 160 C82 145 71 133 80 124 C87 117 97 125 100 132 C105 121 118 118 124 126 C132 138 113 153 100 160Z" fill="#c58e96" stroke="none"/></g>`,
+          footprint:`<g ${common}><path d="M70 61 C52 68 55 111 77 124 C98 137 113 111 103 83 C95 60 82 56 70 61Z" fill="#e1c0b3"/><path d="M129 122 C111 129 116 163 136 174 C155 184 167 164 158 143 C150 124 139 118 129 122Z" fill="#d5a4a0"/><circle cx="52" cy="49" r="7" fill="#d5a4a0" stroke="none"/><circle cx="70" cy="39" r="6" fill="#d5a4a0" stroke="none"/><circle cx="88" cy="42" r="5" fill="#d5a4a0" stroke="none"/></g>`,
+          film:`<g ${common}><rect x="36" y="52" width="128" height="119" rx="4" fill="#e6c8bc"/><rect x="49" y="65" width="102" height="91" fill="#f5e8df"/><path d="M89 89 L121 111 L89 132Z" fill="#bd8491" stroke="none"/><path d="M44 46 V55 M60 46 V55 M76 46 V55 M92 46 V55 M108 46 V55 M124 46 V55 M140 46 V55 M156 46 V55"/></g>`,
+          eye:`<g ${common}><path d="M25 111 Q100 35 175 111 Q100 187 25 111Z" fill="#e5c8bb"/><ellipse cx="100" cy="111" rx="28" ry="35" fill="#fff4eb"/><circle cx="100" cy="111" r="17" fill="#a4777c"/><circle cx="100" cy="111" r="8" fill="#483442" stroke="none"/><circle cx="107" cy="102" r="5" fill="#fff" stroke="none"/></g>`
+        };
+        const svg = svgs[type] || svgs.spark;
+        return `<svg viewBox="0 0 200 220" aria-hidden="true"><g transform="translate(0 4)">${svg}</g></svg>`;
+      }
+      function renderReason(animate=true) {
+        const [kind, text, aside, visual] = reasons[current];
+        const n = current+1;
+        counter.textContent = `${String(n).padStart(2,'0')} / 100`;
+        bigNumber.textContent = n === 100 ? '100.' : String(n).padStart(2,'0');
+        category.textContent = kind;
+        reasonText.innerHTML = decorateText(text);
+        reasonAside.textContent = aside;
+        progressFill.style.width = `${n}%`;
+        artStamp.textContent = `№ ${String(n).padStart(2,'0')}`;
+        motif.innerHTML = motifSvg(visual, current);
+        artCard.classList.remove('flower-open');
+        prevBtn.disabled = n === 1;
+        nextBtn.textContent = n === 100 ? 'К последнему письму ♡' : 'Следующая причина →';
+        nextBtn.setAttribute('aria-label', n === 100 ? 'Открыть последнее письмо' : 'Следующая причина');
+        visited.add(current); maxViewed = Math.max(maxViewed, n);
+        saveState();
+        if (animate && !reduceMotion) {
+          const copy = document.querySelector('.reason-copy');
+          copy.animate([{opacity:.15, transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}], {duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+          document.querySelector('.art-card').animate([{opacity:.55,transform:'translateY(10px) rotate(2deg)'},{opacity:1,transform:'translateY(0) rotate(0)'}], {duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});
+        }
+        if (MILESTONES[n]) showMilestone(MILESTONES[n]);
+        if (n === 100 && animate) {
+          celebrate(window.innerWidth/2, window.innerHeight*.3, 32);
+          showToast('Вот она. Та самая причина. ♡');
+        }
+      }
+      function goTo(index, animate=true) {
+        current = Math.max(0, Math.min(99, index));
+        if (stage !== 'story') showStory(false); else renderReason(animate);
+      }
+      function showToast(message) {
+        const t=$('toast'); t.textContent=message; t.classList.add('show');
+        clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'), 3100);
+      }
+      function showMilestone(message) {
+        const m=$('milestone'); m.textContent=message; m.classList.add('show');
+        clearTimeout(milestoneTimer); milestoneTimer=setTimeout(()=>m.classList.remove('show'), 3800);
+      }
+      function celebrate(x,y,count=14) {
+        if (reduceMotion) { showToast('Лови немного любви. ♡'); return; }
+        const glyphs=['♡','✧','✿','·','♥'];
+        for (let i=0; i<count; i++) {
+          const b=document.createElement('span'); b.className='burst'; b.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+          b.style.setProperty('--x', `${x+(Math.random()*24-12)}px`); b.style.setProperty('--y', `${y+(Math.random()*24-12)}px`);
+          b.style.setProperty('--dx', `${Math.round((Math.random()-.5)*250)}px`); b.style.setProperty('--dy', `${Math.round(-45-Math.random()*210)}px`);
+          b.style.setProperty('--rot', `${Math.round((Math.random()-.5)*150)}deg`); b.style.setProperty('--burst-color', ['#c88e98','#e0b4a7','#f2d8ca','#a96d7d'][i%4]);
+          b.style.fontSize = `${14+Math.random()*19}px`; document.body.appendChild(b); setTimeout(()=>b.remove(), 1300);
+        }
+      }
+      function openSecret(data) {
+        $('secretSymbol').textContent=data[0]; $('secretTitle').textContent=data[1]; $('secretMessage').textContent=data[2];
+        $('secretOverlay').classList.add('show'); $('secretClose').focus();
+      }
+      function closeSecret() { $('secretOverlay').classList.remove('show'); }
+
+      $('openReasons').addEventListener('click', () => { current=0; showStory(true); });
+      prevBtn.addEventListener('click', () => { if (current>0) goTo(current-1); });
+      nextBtn.addEventListener('click', () => {
+        if (current < 99) goTo(current+1);
+        else showFinale(true);
+      });
+      randomBtn.addEventListener('click', () => {
+        let next = current;
+        if (reasons.length > 1) while (next === current) next = Math.floor(Math.random()*100);
+        goTo(next); showToast(`Для тебя открылась причина № ${String(next+1).padStart(2,'0')} ♡`);
+      });
+      $('heartBtn').addEventListener('click', (e) => {
+        const r=e.currentTarget.getBoundingClientRect(); e.currentTarget.classList.add('loved');
+        e.currentTarget.textContent='♥'; celebrate(r.left+r.width/2, r.top+r.height/2, 15);
+        setTimeout(()=>{ e.currentTarget.classList.remove('loved'); e.currentTarget.textContent='♡'; }, 800);
+      });
+      $('moreLove').addEventListener('click', () => showToast(LOVE_NOTES[Math.floor(Math.random()*LOVE_NOTES.length)]));
+      $('flowerSecret').addEventListener('click', () => {
+        artCard.classList.toggle('flower-open');
+        secretIndex=(secretIndex+1)%SECRET_NOTES.length;
+        if (artCard.classList.contains('flower-open')) { showToast('Цветок раскрылся. Для тебя — маленькое послание.'); openSecret(SECRET_NOTES[secretIndex]); }
+        else showToast('Цветок немного смутился и закрылся.');
+      });
+      $('heroSeal').addEventListener('click', () => openSecret(['♡','Для Виточки','Этот маленький музей построен вокруг очень простой мысли: ты важна, тебя любят, и тебе можно быть любой.']));
+      $('secretStar').addEventListener('click', () => { secretIndex=(secretIndex+1)%SECRET_NOTES.length; openSecret(SECRET_NOTES[secretIndex]); });
+      $('secretStar').addEventListener('keydown', (e) => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); $('secretStar').click(); } });
+      $('secretClose').addEventListener('click', closeSecret);
+      $('secretOverlay').addEventListener('click', (e) => { if (e.target === $('secretOverlay')) closeSecret(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key==='Escape') closeSecret();
+        if (stage==='story' && !$('secretOverlay').classList.contains('show')) {
+          if (e.key==='ArrowRight') { if(current<99) goTo(current+1); else showFinale(true); }
+          if (e.key==='ArrowLeft' && current>0) goTo(current-1);
+        }
+      });
+      $('hugBtn').addEventListener('click', (e) => {
+        $('hugMessage').classList.add('show');
+        const r=e.currentTarget.getBoundingClientRect();
+        celebrate(r.left+r.width/2, r.top+r.height/2, 50);
+      });
+      $('restartBtn').addEventListener('click', () => { current=0; visited=new Set(); maxViewed=0; $('hugMessage').classList.remove('show'); showStory(true); });
+      $('brandHome').addEventListener('click', (e) => { e.preventDefault(); showHero(); });
+
+      // User-provided song. Playback starts only after an explicit click.
+      const song = $('vitochkaSong');
+      song.loop = true;
+      song.volume = 0.72;
+      song.addEventListener('error', () => showToast('Не удалось прочитать MP3. Проверь, что файл лежит рядом с index.html.'));
+      function stopMusic() { song.pause(); }
+      $('soundToggle').addEventListener('click', () => {
+        if (!musicOn) {
+          const playback = song.play();
+          if (playback && typeof playback.then === 'function') {
+            playback.then(() => {
+              musicOn = true;
+              $('soundToggle').setAttribute('aria-pressed','true');
+              $('soundToggle').setAttribute('aria-label','Выключить песню');
+              $('soundToggle').querySelector('.sound-label').textContent='песня · вкл.';
+            }).catch(() => {
+              musicOn = false;
+              showToast('Браузер не разрешил воспроизведение. Нажми кнопку ещё раз и проверь звук.');
+            });
+          } else {
+            musicOn = true;
+            $('soundToggle').setAttribute('aria-pressed','true');
+            $('soundToggle').setAttribute('aria-label','Выключить песню');
+            $('soundToggle').querySelector('.sound-label').textContent='песня · вкл.';
+          }
+        } else {
+          stopMusic();
+          musicOn = false;
+          $('soundToggle').setAttribute('aria-pressed','false');
+          $('soundToggle').setAttribute('aria-label','Включить песню');
+          $('soundToggle').querySelector('.sound-label').textContent='песня · выкл.';
+        }
+      });
+
+      // Basic integrity check: this collection is intentionally exactly 100 entries.
+      if (reasons.length !== 100) console.error(`Expected 100 reasons, got ${reasons.length}`);
+      loadState();
+      if (stage==='hero') { hero.style.display='grid'; }
+    })();
+  </script>
+</body>
+</html>
